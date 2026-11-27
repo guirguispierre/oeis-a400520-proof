@@ -102,20 +102,3 @@ grep -R "sorry" A400520Lean || true
 ```
 
 The final lines of a successful `lake build` include the axiom report shown above. Dependencies are pinned by `lake-manifest.json`; mathlib is pinned to commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
-
-## Other in-range leads tested, but not rigorously resolved
-
-These are numerical search observations only, not proofs:
-
-* A390795: FFT convolution scan found no missing representable positive integer through `10,000,000`; the first 99 computed counts matched the OEIS data. This does **not** rigorously rule out zeros because the scan is numerical FFT evidence.
-* A390799 and A390818 Conjecture 1: same type of FFT scan found no positive-integer zeros through `10,000,000`; initial counts matched OEIS.
-* A390818 Conjecture 2, and c=1,5,7 cases related to A391037: no zero residues were found in the tested range by the same numerical method.
-* Earlier scans in this session extended numerical evidence for A387991, A387790, A389790, and A349945, again without finding counterexamples. These are useful leads but are not rigorous claims.
-
-Relevant scripts are in `verification-scripts/`; outputs for the main recent scans are in `scan-outputs/`.
-
-## Best remaining leads
-
-1. Convert the most promising additive scans to exact modular/NTT convolution with certificates, especially the A39079x/A39081x family. The close sibling A390793 is already marked false in OEIS, so sibling conjectures remain plausible counterexample targets.
-2. Attack companion parameter cases of A391037 (`c=5,7`) beyond their relatively low stated verification bounds.
-3. Look for further very new A40x conjectures like A400520 where a universal proof may follow from invertible recurrence periodicity rather than computation.
